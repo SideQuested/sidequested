@@ -1,6 +1,6 @@
 # web/
 
-Web frontend for sidequested. **Stack TBD** — see [spec §Stack](../README.md#status) for the open question (SvelteKit vs React).
+Web frontend for sidequested. **Stack TBD** — see [README §Open items](../README.md#open-items) for the open question (SvelteKit vs React).
 
 ## Status
 

@@ -1,3 +1,3 @@
 # docs/
 
-Generated API documentation will land here (later). For now, see the spec in ZenNotes.
+Generated API documentation will land here later (e.g. via `utoipa` or similar). For now, see [README §API contract](../README.md#api-contract-v1).

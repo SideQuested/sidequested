@@ -1,0 +1,53 @@
+[package]
+name = "sidequested-server"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "sidequested"
+path = "src/main.rs"
+
+[dependencies]
+# Workspace
+sidequested-core = { workspace = true }
+
+# Async runtime + HTTP
+tokio = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+hyper = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# IDs
+nanoid = { workspace = true }
+
+# Time
+chrono = { workspace = true }
+
+# Errors
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Database
+rusqlite = { workspace = true }
+sqlx = { workspace = true }
+
+# Config
+config = { workspace = true }
+dotenvy = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Util
+once_cell = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

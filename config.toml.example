@@ -1,0 +1,12 @@
+# Example config for sidequested server.
+# Override any field via env vars: SIDEQ_STORAGE__PATH, SIDEQ_AUTH__API_KEY, etc.
+
+bind_addr = "127.0.0.1:3030"
+
+[storage]
+backend = "sqlite"
+path = "./data/sidequested.db"
+
+[auth]
+# If unset, server auto-generates a key and prints it to logs on first boot.
+# api_key = "..."

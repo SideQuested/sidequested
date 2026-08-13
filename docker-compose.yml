@@ -1,0 +1,26 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: sidequested:latest
+    container_name: sidequested-server
+    restart: unless-stopped
+    ports:
+      - "${SIDEQ_BIND:-127.0.0.1:3030}:3030"
+    environment:
+      # Env vars override config.toml. Sensitive defaults stay here for local dev only.
+      SIDEQ_STORAGE__BACKEND: sqlite
+      SIDEQ_STORAGE__PATH: /data/sidequested.db
+      SIDEQ_AUTH__API_KEY: ${SIDEQ_API_KEY:?set SIDEQ_API_KEY in .env}
+      RUST_LOG: ${RUST_LOG:-info}
+    volumes:
+      - sidequested-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3030/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  sidequested-data:
